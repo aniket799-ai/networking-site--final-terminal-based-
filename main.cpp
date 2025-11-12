@@ -24,7 +24,8 @@ void showUserMenu(const std::string& username) {
     std::cout << "5. Send Connection Request\n";
     std::cout << "6. View Connection Requests\n";
     std::cout << "7. Accept Connection Request\n";
-    std::cout << "8. Logout\n";
+    std::cout << "8. Explore Users\n";
+    std::cout << "9. Logout\n";
     std::cout << "---------------------------\n";
     std::cout << "Enter your choice: ";
 }
@@ -71,7 +72,7 @@ void handleRegistration(Network& net) {
 
 void loggedInLoop(User* currentUser, Network& net) {
     int choice = 0;
-    while (choice != 8) {
+    while (choice != 9) {
         showUserMenu(currentUser->getUsername());
         std::cin >> choice;
 
@@ -123,6 +124,9 @@ void loggedInLoop(User* currentUser, Network& net) {
                 break;
             }
             case 8:
+                net.exploreUsers(currentUser->getUsername());
+                break;
+            case 9:
                 std::cout << "Logging out...\n";
                 break;
             default:
