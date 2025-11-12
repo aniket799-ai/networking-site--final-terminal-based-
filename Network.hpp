@@ -126,6 +126,20 @@ public:
             std::cout << "No users found matching your query.\n";
         }
     }
+
+    void exploreUsers(const std::string& currentUser) {
+        std::cout << "\n--- Explore Other Users ---\n";
+        bool found = false;
+        for (const auto& pair : users) {
+            if (pair.first != currentUser) {
+                pair.second->displayProfile();
+                found = true;
+            }
+        }
+        if (!found) {
+            std::cout << "No other users to display.\n";
+        }
+    }
 };
 
 #endif // NETWORK_HPP
